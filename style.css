@@ -1,0 +1,131 @@
+/* Reset & Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    overflow-x: hidden; /* Tránh bị vỡ khung khi chạy hiệu ứng */
+}
+
+/* Header mượt */
+header {
+    background-color: rgba(255, 255, 255, 0.9); /* Làm hơi trong suốt xíu */
+    backdrop-filter: blur(5px); /* Hiệu ứng kính mờ nhẹ */
+    padding: 15px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Hiệu ứng gạch chân chạy khi hover */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #3498db;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Hero Section với nền trôi chậm */
+@keyframes bgglow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(-45deg, #6dd5ed, #2193b0, #a8edea, #fed6e3);
+    background-size: 400% 400%;
+    animation: bgglow 15s ease infinite; /* Màu nền trôi cực mượt */
+    color: white;
+}
+
+.hero h1 { 
+    font-size: 2.8rem; 
+    margin-bottom: 10px;
+    animation: fadeInUp 1s ease; /* Hiện từ dưới lên */
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nút bấm Start xịn */
+.btn-start {
+    padding: 14px 30px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    background-color: white;
+    color: #2193b0;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Hiệu ứng nảy đàn hồi */
+}
+
+.btn-start:hover { 
+    transform: scale(1.1) translateY(-5px); 
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* Thẻ môn học mượt */
+.subjects {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 10%;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Chuyển động rất êm */
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.02); /* Bay lên và to ra xíu */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 15px;
+        flex-direction: column;
+    }
+    .hero { padding: 60px 20px; }
+}

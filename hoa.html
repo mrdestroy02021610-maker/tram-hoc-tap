@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa Học Tương Tác 🧪</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f9f4fb; }
+        header { background: #9b59b6; color: white; padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+        .class-tabs { display: flex; justify-content: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+        .tab-btn { padding: 12px 25px; border: none; border-radius: 30px; cursor: pointer; background: #e0e0e0; font-weight: bold; transition: 0.3s; }
+        .tab-btn.active { background: #9b59b6; color: white; box-shadow: 0 4px 10px rgba(155, 89, 182, 0.3); }
+        .content-section { display: none; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); max-width: 800px; margin: 0 auto; }
+        .content-section.active { display: block; animation: fadeIn 0.5s; }
+        .lesson-item { padding: 15px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; cursor: pointer; transition: 0.2s; }
+        .lesson-item:hover { background: #fcf0ff; color: #9b59b6; padding-left: 20px; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
+        .modal-content { background: white; margin: 5% auto; padding: 30px; border-radius: 20px; width: 80%; max-height: 85vh; overflow-y: auto; position: relative; max-width: 800px; }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 30px; cursor: pointer; }
+        .sub-tab-container { display: flex; gap: 5px; margin-bottom: 15px; border-bottom: 2px solid #eee; }
+        .sub-tab { padding: 10px 20px; cursor: pointer; border-radius: 10px 10px 0 0; font-weight: bold; color: #7f8c8d; }
+        .sub-tab.active { background: #f3e5f5; color: #8e24aa; border-bottom: 3px solid #8e24aa; }
+        .theory-box, .formula-box { display: none; padding: 15px; border-radius: 10px; line-height: 1.6; background: #f9f9f9; }
+        .theory-box.active, .formula-box.active { display: block; }
+        .formula-card { background: #2c3e50; color: #fbff00; padding: 15px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 1.1rem; }
+        .exercise-section { margin-top: 20px; background: #fffbe7; padding: 15px; border-radius: 10px; border-left: 6px solid #f1c40f; }
+        .check-btn { padding: 10px 20px; background: #2ecc71; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .feedback { margin-top: 15px; font-weight: bold; padding: 12px; border-radius: 8px; display: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <header><div class="logo">Hóa Học Tương Tác 🧪</div><nav><ul><li><a href="index.html">Về Trang Chủ</a></li></ul></nav></header>
+    <main style="padding: 20px 5%;">
+        <div class="class-tabs">
+            <button class="tab-btn active" onclick="openClass(event, 'lop6')">Lớp 6</button>
+            <button class="tab-btn" onclick="openClass(event, 'lop7')">Lớp 7</button>
+            <button class="tab-btn" onclick="openClass(event, 'lop8')">Lớp 8</button>
+            <button class="tab-btn" onclick="openClass(event, 'lop9')">Lớp 9</button>
+        </div>
+
+        <div id="lop6" class="content-section active">
+            <div class="lesson-item" onclick="showLesson('h6-1')">1. Chất và Hỗn hợp <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h6-2')">2. Oxygen và Không khí <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h6-3')">3. Một số vật liệu thông dụng <span>➡️</span></div>
+        </div>
+        <div id="lop7" class="content-section">
+            <div class="lesson-item" onclick="showLesson('h7-1')">1. Nguyên tử & Sơ lược BTH <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h7-2')">2. Phân tử - Đơn chất - Hợp chất <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h7-3')">3. Hóa trị & Công thức hóa học <span>➡️</span></div>
+        </div>
+        <div id="lop8" class="content-section">
+            <div class="lesson-item" onclick="showLesson('h8-1')">1. Phản ứng hóa học <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h8-2')">2. Mol và Tỉ khối của chất khí <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h8-3')">3. Dung dịch và Độ tan <span>➡️</span></div>
+        </div>
+        <div id="lop9" class="content-section">
+            <div class="lesson-item" onclick="showLesson('h9-1')">1. Tính chất của Oxit & Axit <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h9-2')">2. Dãy hoạt động hóa học kim loại <span>➡️</span></div>
+            <div class="lesson-item" onclick="showLesson('h9-3')">3. Rượu Etylic & Axit Axetic <span>➡️</span></div>
+        </div>
+    </main>
+
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Title</h2>
+            <div class="sub-tab-container">
+                <div id="tabTheory" class="sub-tab active" onclick="switchSubTab('theory')">📖 Lý thuyết & Ví dụ</div>
+                <div id="tabFormula" class="sub-tab" onclick="switchSubTab('formula')">⚡ Công thức & Ứng dụng</div>
+            </div>
+            <div id="modalTheory" class="theory-box active"></div>
+            <div id="modalFormula" class="formula-box"></div>
+            <div class="exercise-section">
+                <h4>✍️ Bài tập</h4>
+                <p id="quizQuestion"></p>
+                <input type="text" id="userAnswer" placeholder="Nhập đáp án..." style="padding:10px; width:50%;">
+                <button class="check-btn" onclick="checkAnswer()">Kiểm tra</button>
+                <div id="feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lessonData = {
+            "h6-1": { 
+                title: "Chất và Hỗn hợp", 
+                theory: "Chất tinh khiết chỉ gồm 1 chất. Hỗn hợp gồm 2 chất trở lên.<br><b>Ví dụ:</b> Nước cất là chất tinh khiết; nước đường là hỗn hợp.", 
+                formula: "<div class='formula-card'>Chất tinh khiết ≠ Hỗn hợp</div><b>Ứng dụng:</b> Dùng để phân loại thực phẩm và nước uống sạch.", 
+                question: "Nước khoáng là chất tinh khiết hay hỗn hợp?", answer: "hỗn hợp" 
+            },
+            "h6-2": { 
+                title: "Oxygen và Không khí", 
+                theory: "Oxygen là khí không màu, duy trì sự sống và sự cháy.<br><b>Ví dụ:</b> Đốt củi cần thổi hơi để cung cấp thêm Oxygen.", 
+                formula: "<div class='formula-card'>V_KhôngKhí ≈ 5 x V_Oxygen</div><b>Ứng dụng:</b> Bình thở oxygen cho thợ lặn, phi công.", 
+                question: "Khí nào chiếm khoảng 21% thể tích không khí?", answer: "oxygen" 
+            },
+            "h6-3": { 
+                title: "Vật liệu thông dụng", 
+                theory: "Kim loại, nhựa, thủy tinh, cao su là các vật liệu phổ biến.<br><b>Ví dụ:</b> Sắt dùng làm khung nhà, nhựa làm xô chậu.", 
+                formula: "<div class='formula-card'>Vật liệu → Tính chất → Công dụng</div><b>Ứng dụng:</b> Lựa chọn vật liệu phù hợp để xây dựng và sản xuất.", 
+                question: "Vật liệu nào dẫn điện tốt nhất: nhựa, gỗ hay kim loại?", answer: "kim loại" 
+            },
+            "h7-1": { 
+                title: "Nguyên tử & Sơ lược BTH", 
+                theory: "Nguyên tử gồm hạt nhân (p, n) và vỏ electron (e).<br><b>Ví dụ:</b> Nguyên tử Hidro có 1 proton.", 
+                formula: "<div class='formula-card'>KLNT (amu) ≈ p + n</div><b>Ứng dụng:</b> Giúp xác định các nguyên tố hóa học trong tự nhiên.", 
+                question: "Hạt mang điện tích âm trong nguyên tử là?", answer: "electron" 
+            },
+            "h7-2": { 
+                title: "Phân tử - Đơn chất - Hợp chất", 
+                theory: "Đơn chất do 1 nguyên tố tạo nên; hợp chất do từ 2 nguyên tố trở lên.<br><b>Ví dụ:</b> Khí O2 là đơn chất; Muối NaCl là hợp chất.", 
+                formula: "<div class='formula-card'>Phân tử khối = Tổng NTK các nguyên tử</div><b>Ứng dụng:</b> Tính toán thành phần các chất trong công nghiệp thực phẩm.", 
+                question: "Nước (H2O) là đơn chất hay hợp chất?", answer: "hợp chất" 
+            },
+            "h7-3": { 
+                title: "Hóa trị & Công thức", 
+                theory: "Hóa trị là con số biểu thị khả năng liên kết của nguyên tử.<br><b>Ví dụ:</b> O có hóa trị II, H có hóa trị I.", 
+                formula: "<div class='formula-card'>Quy tắc: x.a = y.b</div><b>Ứng dụng:</b> Dùng để viết đúng công thức hóa học của các chất.", 
+                question: "Hóa trị của Cacbon trong khí CO2 là bao nhiêu?", answer: "iv" 
+            },
+            "h8-1": { 
+                title: "Phản ứng hóa học", 
+                theory: "Là quá trình biến đổi chất này thành chất khác.<br><b>Ví dụ:</b> Đốt cháy nến làm nến biến thành khí CO2 và hơi nước.", 
+                formula: "<div class='formula-card'>Tổng m_trước = Tổng m_sau</div><b>Ứng dụng:</b> Sản xuất phân bón, thuốc trừ sâu và dược phẩm.", 
+                question: "Định luật bảo toàn khối lượng mang tên nhà bác học nào (Lomonoxop/Pascal)?", answer: "lomonoxop" 
+            },
+            "h8-2": { 
+                title: "Mol và Tỉ khối", 
+                theory: "Mol là lượng chất chứa 6,022 x 10^23 hạt.<br><b>Ví dụ:</b> 1 mol Sắt (Fe) nặng 56 gam.", 
+                formula: "<div class='formula-card'>n = m / M (mol)</div><b>Ứng dụng:</b> Tính toán liều lượng hóa chất chính xác trong thí nghiệm.", 
+                question: "Khối lượng mol của khí Oxi (O2) là bao nhiêu gam?", answer: "32" 
+            },
+            "h8-3": { 
+                title: "Dung dịch và Độ tan", 
+                theory: "Dung dịch là hỗn hợp đồng nhất giữa dung môi và chất tan.<br><b>Ví dụ:</b> Nước muối loãng là một dung dịch.", 
+                formula: "<div class='formula-card'>C% = (m_ct / m_dd) x 100%</div><b>Ứng dụng:</b> Pha chế nước muối sinh lý, nước giải khát.", 
+                question: "Khi hòa tan đường vào nước, nước đóng vai trò là (chất tan/dung môi)?", answer: "dung môi" 
+            },
+            "h9-1": { 
+                title: "Oxit & Axit", 
+                theory: "Axit làm quỳ tím hóa đỏ. Oxit bazo tác dụng axit tạo muối và nước.<br><b>Ví dụ:</b> Axit dạ dày giúp tiêu hóa thức ăn.", 
+                formula: "<div class='formula-card'>Axit + Bazo → Muối + Nước</div><b>Ứng dụng:</b> Tẩy gỉ thép, sản xuất phân bón hóa học.", 
+                question: "Dung dịch Axit làm quỳ tím chuyển sang màu gì?", answer: "đỏ" 
+            },
+            "h9-2": { 
+                title: "Kim loại", 
+                theory: "Kim loại có tính dẻo, dẫn điện, dẫn nhiệt và có ánh kim.<br><b>Ví dụ:</b> Đồng làm lõi dây điện vì dẫn điện tốt.", 
+                formula: "<div class='formula-card'>K Na Ba Ca Mg Al Zn Fe...</div><b>Ứng dụng:</b> Chế tạo máy móc, phương tiện giao thông.", 
+                question: "Kim loại nào lỏng ở nhiệt độ thường?", answer: "thủy ngân" 
+            },
+            "h9-3": { 
+                title: "Rượu & Axit hữu cơ", 
+                theory: "Rượu etylic cháy tạo nhiệt lượng cao. Axit axetic có trong giấm ăn.<br><b>Ví dụ:</b> Giấm dùng để trộn salad.", 
+                formula: "<div class='formula-card'>C2H5OH + O2 → CH3COOH + H2O</div><b>Ứng dụng:</b> Sản xuất đồ uống, gia vị và nhiên liệu sinh học.", 
+                question: "Công thức hóa học của Rượu Etylic là gì?", answer: "c2h5oh" 
+            }
+        };
+
+        let currentId = "";
+        function showLesson(id) {
+            currentId = id; const data = lessonData[id];
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalTheory').innerHTML = data.theory;
+            document.getElementById('modalFormula').innerHTML = data.formula;
+            document.getElementById('quizQuestion').innerText = data.question;
+            document.getElementById('userAnswer').value = "";
+            document.getElementById('feedback').style.display = "none";
+            switchSubTab('theory');
+            document.getElementById('lessonModal').style.display = "block";
+        }
+        function switchSubTab(t) {
+            document.getElementById('modalTheory').classList.toggle('active', t==='theory');
+            document.getElementById('modalFormula').classList.toggle('active', t==='formula');
+            document.getElementById('tabTheory').classList.toggle('active', t==='theory');
+            document.getElementById('tabFormula').classList.toggle('active', t==='formula');
+        }
+        function checkAnswer() {
+            const ans = document.getElementById('userAnswer').value.trim().toLowerCase();
+            const fb = document.getElementById('feedback'); fb.style.display = "block";
+            if(ans === lessonData[currentId].answer.toLowerCase()) { fb.innerHTML = "✅ Chính xác!"; fb.style.background="#d4edda"; }
+            else { fb.innerHTML = "❌ Thử lại nhé!"; fb.style.background="#f8d7da"; }
+        }
+        function closeModal() { document.getElementById('lessonModal').style.display = "none"; }
+        function openClass(e, id) {
+            var i, content = document.getElementsByClassName("content-section"), btns = document.getElementsByClassName("tab-btn");
+            for (i=0; i<content.length; i++) content[i].classList.remove("active");
+            for (i=0; i<btns.length; i++) btns[i].classList.remove("active");
+            document.getElementById(id).classList.add("active"); e.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
